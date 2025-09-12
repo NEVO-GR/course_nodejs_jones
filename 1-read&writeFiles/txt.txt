@@ -1,0 +1,1 @@
+hi this is test file to test the function fs.readFileSync()
