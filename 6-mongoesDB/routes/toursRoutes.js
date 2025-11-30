@@ -3,12 +3,17 @@ const tourControllers = require('../controllers/toursController');
 
 const router = express.Router();
 
-router.param('id', tourControllers.checkID);
+router
+  .route('/top-5-cheap')
+  .get(tourControllers.aliasTopCheap, tourControllers.getAllTours);
+
+router.route('/tour-stats').get(tourControllers.getTourStats);
+router.route('/monthly-plan/:year').get(tourControllers.GetMonthlyPlan);
 
 router
   .route('/')
   .get(tourControllers.getAllTours)
-  .post(tourControllers.checkBody, tourControllers.createNewTour);
+  .post(tourControllers.createNewTour);
 router
   .route('/:id')
   .get(tourControllers.getOneTour)
@@ -16,11 +21,3 @@ router
   .delete(tourControllers.deleteTour);
 
 module.exports = router;
-
-// the first way
-// app.get("/api/v1/tours", getAllTours);
-// app.post("/api/v1/tours", createNewTour);
-// // app.get("/api/v1/tours/:id/:name/:age") // id,name is require, age is optional
-// app.get("/api/v1/tours/:id", getOneTour);
-// app.patch("/api/v1/tours/:id", updateTour);
-// app.delete("/api/v1/tours/:id", deleteTour);
